@@ -5,90 +5,10 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-mo
 import { Mail, Download, ExternalLink, Cloud, Shield, Terminal, Database, MapPin } from "lucide-react";
 import './App.css';
 
-// Both files loaded directly from your src/ folder
+// All three files loaded directly from your src/ folder
+import me from './me.jpg';
 import cert1 from './cert1.jpg';
 import resumePdf from './resume.pdf';
-
-// --- BUILT-IN CLOUD ENGINEER AVATAR (No image file required) ---
-const CloudAvatar = () => (
-  <svg
-    viewBox="0 0 200 200"
-    className="profile-img"
-    xmlns="http://www.w3.org/2000/svg"
-    role="img"
-    aria-label="Chandra Prakash Cloud Engineer Avatar"
-    style={{ background: "radial-gradient(circle at 30% 25%, #1e293b, #090d16)" }}
-  >
-    <defs>
-      <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#f5d061" />
-        <stop offset="100%" stopColor="#b8860b" />
-      </linearGradient>
-      <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#1e293b" />
-        <stop offset="100%" stopColor="#0f172a" />
-      </linearGradient>
-      <linearGradient id="cloudGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
-        <stop offset="100%" stopColor="#d4af37" stopOpacity="0.2" />
-      </linearGradient>
-    </defs>
-
-    {/* Subtle Cloud & Network Nodes */}
-    <path
-      d="M52 72h32a10 10 0 0 0 1-20 14 14 0 0 0-27-3A11 11 0 0 0 52 72z"
-      fill="url(#cloudGlow)"
-    />
-    <path
-      d="M126 64h26a8 8 0 0 0 1-16 11 11 0 0 0-21-2 9 9 0 0 0-6 18z"
-      fill="url(#cloudGlow)"
-    />
-    <circle cx="42" cy="95" r="2.5" fill="#d4af37" opacity="0.7" />
-    <circle cx="158" cy="88" r="2.5" fill="#38bdf8" opacity="0.7" />
-    <line x1="42" y1="95" x2="64" y2="72" stroke="#d4af37" strokeWidth="1" opacity="0.35" />
-    <line x1="158" y1="88" x2="140" y2="64" stroke="#38bdf8" strokeWidth="1" opacity="0.35" />
-
-    {/* Shoulders / Blazer */}
-    <path
-      d="M42 195 C44 156, 68 144, 100 144 C132 144, 156 156, 158 195 Z"
-      fill="url(#suitGrad)"
-      stroke="url(#goldRing)"
-      strokeWidth="1.5"
-    />
-    <path d="M82 145 L100 172 L118 145 Z" fill="#0b1120" />
-
-    {/* Neck */}
-    <rect x="89" y="122" width="22" height="26" rx="10" fill="#d99b72" />
-
-    {/* Head */}
-    <rect x="70" y="64" width="60" height="68" rx="30" fill="#e5aa80" />
-
-    {/* Hair */}
-    <path
-      d="M69 92 C68 62, 82 50, 102 50 C122 50, 133 63, 131 92 C129 76, 121 68, 104 68 C86 68, 74 75, 69 92 Z"
-      fill="#111827"
-    />
-
-    {/* Glasses */}
-    <rect x="77" y="88" width="19" height="13" rx="4" fill="none" stroke="#f5d061" strokeWidth="2" />
-    <rect x="104" y="88" width="19" height="13" rx="4" fill="none" stroke="#f5d061" strokeWidth="2" />
-    <line x1="96" y1="94" x2="104" y2="94" stroke="#f5d061" strokeWidth="2" />
-
-    {/* Eyes & Subtle Smile */}
-    <circle cx="86.5" cy="94.5" r="2.2" fill="#111827" />
-    <circle cx="113.5" cy="94.5" r="2.2" fill="#111827" />
-    <path
-      d="M92 112 Q100 118 108 112"
-      fill="none"
-      stroke="#8c5338"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-
-    {/* Outer Gold Border */}
-    <circle cx="100" cy="100" r="97" fill="none" stroke="url(#goldRing)" strokeWidth="3" />
-  </svg>
-);
 
 // --- COMPONENTS ---
 
@@ -394,7 +314,12 @@ function App() {
         <Reveal>
           <div className="content-wrapper">
             <FloatAnim>
-              <CloudAvatar />
+              <img
+                src={me}
+                className="profile-img"
+                alt="Chandra Prakash"
+                style={{ objectFit: "cover" }}
+              />
             </FloatAnim>
             <h1>Chandra Prakash</h1>
             <p style={{ color: 'var(--accent)', fontFamily: 'Cinzel', fontWeight: 'bold', letterSpacing: '4px', fontSize: '1.2rem', marginBottom:'30px' }}>
