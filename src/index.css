@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+:root {
+  /* DARK MODE */
+  --bg-color: #030005;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --accent: #a855f7;
+  --glass-panel: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --cursor-color: #ffffff; /* White cursor on dark bg */
+}
+
+.light-mode {
+  /* LIGHT MODE */
+  --bg-color: #ffffff;
+  --text-primary: #020617;
+  --text-secondary: #475569;
+  --accent: #2563eb;
+  --glass-panel: rgba(0, 0, 0, 0.03); /* Subtle dark tint for contrast */
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --cursor-color: #000000; /* Black cursor on white bg */
+}
+
+* { box-sizing: border-box; cursor: none; }
+
+@media (hover: none) { * { cursor: auto !important; } }
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  /* Smooth Transition for Theme Switch */
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s ease;
+}
+
+/* --- FIXED CURSOR VISIBILITY --- */
+.custom-cursor {
+  position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+  border: 1.5px solid var(--cursor-color); /* Uses variable for visibility */
+  border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate3d(-50%, -50%, 0);
+  transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  /* Removed mix-blend-mode to guarantee visibility */
+}
+.custom-cursor.hovered { 
+  width: 50px; height: 50px; 
+  background: rgba(168, 85, 247, 0.1); /* Subtle accent tint */
+  border-color: var(--accent);
+}
+
+/* --- NOISE (Subtle Texture) --- */
+.noise-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9000; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* --- GLASS CARD --- */
+.glass-panel {
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-panel:hover { 
+  border-color: var(--accent); 
+  transform: translateY(-10px); /* Higher lift */
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+}
+
+/* --- UTILITIES --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), #ec4899);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* --- THEMES --- */
+.vyom-theme { background: #000 !important; color: #fff !important; border: 1px solid #333 !important; }
+.light-mode .vyom-theme { border: 4px solid #000 !important; } /* High contrast border in light mode */
+
+.hp-theme { font-family: 'Playfair Display', serif; background: linear-gradient(145deg, #2c241b, #15110e) !important; color: #d6cfc7 !important; border: 1px solid #8a6a4b !important; }
+
+/* --- MARQUEE --- */
+.marquee-container { overflow: hidden; width: 100%; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+.marquee-track { display: flex; gap: 40px; width: max-content; animation: scroll 80s linear infinite; }
+@keyframes scroll { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+
+/* --- TIMELINE --- */
+.timeline-line {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--glass-border), transparent);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .project-layout { flex-direction: column !important; }
+  .timeline-line { left: 20px; }
+  .custom-cursor { display: none; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
